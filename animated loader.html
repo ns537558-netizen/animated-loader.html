@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Animated Loaders — Spinner, Bouncing Dots, Progress Bar</title>
+  <style>
+    /* Basic reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:Inter,system-ui,Arial;
+      background:linear-gradient(180deg,#fbfdff,#f3f6f9);
+      color:#111;
+      padding:24px;
+    }
+
+    .wrap{
+      display:grid;
+      gap:28px;
+      grid-auto-flow:row;
+      align-items:center;
+      justify-items:center;
+      max-width:880px;
+      width:100%;
+    }
+
+    h1{font-size:1.1rem;margin:0 0 6px;font-weight:700}
+    p.lead{margin:0 0 12px;color:#555;font-size:.95rem;text-align:center}
+
+    .loaders{display:flex;gap:36px;flex-wrap:wrap;justify-content:center}
+
+    /* ---------------------------------
+       1) Spinner (rotating ring)
+       --------------------------------- */
+    .spinner{
+      width:72px;height:72px;display:inline-block;position:relative;
+    }
+    .spinner .ring{
+      box-sizing:border-box;
+      width:100%;height:100%;
+      border-radius:50%;
+      border:8px solid rgba(15,23,42,0.08);
+      border-top-color:#4f46e5; /* accent */
+      animation:spin 1s cubic-bezier(.2,.8,.2,1) infinite;
+    }
+
+    @keyframes spin{
+      from{transform:rotate(0deg)}
+      to{transform:rotate(360deg)}
+    }
+
+    /* ---------------------------------
+       2) Bouncing dots
+       --------------------------------- */
+    .dots{
+      display:flex;gap:10px;align-items:end;height:32px;
+    }
+    .dot{
+      width:12px;height:12px;border-radius:999px;background:#4f46e5;
+      transform-origin:center bottom;
+      animation:bounce 0.9s cubic-bezier(.2,.65,.3,1) infinite;
+    }
+    .dot:nth-child(1){animation-delay:0s}
+    .dot:nth-child(2){animation-delay:0.12s}
+    .dot:nth-child(3){animation-delay:0.24s}
+
+    @keyframes bounce{
+      0%{transform:translateY(0) scaleY(1)}
+      30%{transform:translateY(-14px) scaleY(1.15)}
+      60%{transform:translateY(0) scaleY(.98)}
+      100%{transform:translateY(0) scaleY(1)}
+    }
+
+    /* ---------------------------------
+       3) Indeterminate progress bar
+       --------------------------------- */
+    .bar-wrap{width:220px;background:rgba(15,23,42,0.06);height:10px;border-radius:999px;overflow:hidden}
+    .bar{height:100%;width:40%;background:linear-gradient(90deg,#a78bfa,#4f46e5);border-radius:999px;transform:translateX(-60%);animation:slide 1.6s cubic-bezier(.2,.8,.2,1) infinite}
+
+    @keyframes slide{
+      0%{transform:translateX(-60%)}
+      50%{transform:translateX(120%)}
+      100%{transform:translateX(-60%)}
+    }
+
+    /* Decorative labels */
+    .card{display:flex;flex-direction:column;gap:10px;align-items:center;padding:14px;border-radius:12px;background:white;box-shadow:0 6px 18px rgba(12,20,40,0.06);min-width:160px}
+    .label{font-size:.88rem;color:#374151}
+
+    /* Accessibility: respect user preference to reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      .spinner .ring, .dot, .bar{animation: none !important}
+    }
+
+    /* Responsive */
+    @media(max-width:480px){.loaders{gap:18px}.card{min-width:120px;padding:12px}}
+
+    /* Screen-reader only text */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <main class="wrap" aria-labelledby="title">
+    <div style="text-align:center">
+      <h1 id="title">Animated Loaders</h1>
+      <p class="lead">Three accessible CSS-only loaders: a rotating spinner, bouncing dots, and an indeterminate progress bar. All use <code>@keyframes</code>, smooth easing, and infinite loops.</p>
+    </div>
+
+    <div class="loaders" role="group" aria-label="Loaders">
+
+      <div class="card" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true">
+          <div class="ring"></div>
+        </div>
+        <div class="label">Spinner</div>
+        <span class="sr-only">Loading…</span>
+      </div>
+
+      <div class="card" role="status" aria-live="polite">
+        <div class="dots" aria-hidden="true">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <div class="label">Bouncing dots</div>
+        <span class="sr-only">Loading content</span>
+      </div>
+
+      <div class="card" role="status" aria-live="polite">
+        <div class="bar-wrap" aria-hidden="true">
+          <div class="bar"></div>
+        </div>
+        <div class="label">Indeterminate bar</div>
+        <span class="sr-only">Loading progress</span>
+      </div>
+
+    </div>
+
+  </main>
+</body>
+</html>
